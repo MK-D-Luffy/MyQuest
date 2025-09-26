@@ -1,0 +1,31 @@
+defaults:
+  - task: libero_90
+  - algo: quest
+  - _self_
+
+training:
+  use_tqdm: true
+  n_epochs: 0
+  do_profile: true
+  resume: false
+  load_obs: false
+
+rollout:
+  enabled: true
+  interval: 25
+  rollouts_per_env: 5
+  max_episode_length: ${task.horizon}
+  num_parallel_envs: 5
+  n_video: 0
+
+exp_name: debug # 
+variant_name: null
+seed: 10000
+device: cuda:0
+stage: 1 # 0 - pretrain autoencoder, 1 - train multitask, 2 - finetune multitask
+output_prefix: ./experiments
+data_prefix: ./data
+make_unique_experiment_dir: false
+
+checkpoint_path: /zwm/QueST/experiments/libero/LIBERO_10/quest/final/block_32_ds_4/0/stage_1/multitask_model_epoch_0025.pth
+# checkpoint_path: /zwm/QueST/archive-experiments/old_experiments/libero/LIBERO_90/quest/final/block_32_ds_4/241108-transformer-transformer/stage_1/multitask_model_epoch_0020.pth

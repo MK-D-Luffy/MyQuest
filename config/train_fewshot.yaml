@@ -1,0 +1,17 @@
+defaults:
+  - train_base
+  - _self_
+
+stage: 2 # 0 - pretrain autoencoder, 1 - train multitask, 2 - finetune multitask
+
+training:
+  n_epochs: 50 # 100 is best for libero, 200 for metaworld
+
+rollout:
+  interval: 50
+  rollouts_per_env: 10
+  num_parallel_envs: 10
+
+logging_folder: fewshot
+# checkpoint_path: experiments/libero/LIBERO_90/quest/final/block_32_ds_4/best-mtt/stage_1/multitask_model_epoch_0025_0.896.pth
+checkpoint_path: experiments/libero/LIBERO_90/quest/final/block_32_ds_4/0/stage_1/multitask_model_epoch_0020.pth
